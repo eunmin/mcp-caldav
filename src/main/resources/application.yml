@@ -1,0 +1,27 @@
+server:
+  port: ${SERVER_PORT:8081}
+
+caldav:
+  url: ${CALDAV_URL:http://localhost:8080}
+
+spring:
+  application:
+    name: mcp-caldav
+  ai:
+    mcp:
+      server:
+        name: mcp-caldav
+        version: 0.1.0
+        type: SYNC
+        protocol: STREAMABLE
+        capabilities:
+          tool: true
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: ${OAUTH2_ISSUER_URI:http://localhost:8082/realms/fastcal}
+
+oauth2:
+  issuer-uri: ${OAUTH2_ISSUER_URI:http://localhost:8082/realms/fastcal}
+  resource-uri: ${OAUTH2_RESOURCE_URI:http://localhost:8081/mcp}
