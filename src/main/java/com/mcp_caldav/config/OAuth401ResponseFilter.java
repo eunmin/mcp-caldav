@@ -31,8 +31,14 @@ public class OAuth401ResponseFilter extends OncePerRequestFilter {
         filterChain.doFilter(request, response);
 
         if (response.getStatus() == HttpServletResponse.SC_UNAUTHORIZED) {
-            String resourceMetadataUrl = oAuthProperties.resourceUri()
-                .replace("/mcp", "/.well-known/oauth-protected-resource");
+            String resourceUri = oAuthProperties.resourceUri();
+            String resourceMetadataUrl;
+            if (resourceUri.endsWith("/mcp")) {
+                resourceMetadataUrl = resourceUri.substring(0, resourceUri.length() - 4)
+                    + "/.well-known/oauth-protected-resource";
+            } else {
+                resourceMetadataUrl = resourceUri + "/.well-known/oauth-protected-resource";
+            }
 
             String wwwAuth = String.format("Bearer resource_metadata=\"%s\"", resourceMetadataUrl);
             response.setHeader("WWW-Authenticate", wwwAuth);

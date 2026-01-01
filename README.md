@@ -52,13 +52,13 @@ OAuth2 JWT 인증을 사용합니다. MCP 클라이언트는 다음 흐름을 �
 
 1. OAuth2 Authorization Server(예: Keycloak)에서 Access Token 발급
 2. MCP 요청 시 `Authorization: Bearer <token>` 헤더에 토큰 포함
-3. 서버가 JWT를 검증하고 claims에서 사용자 정보(`email`) 추출
+3. 서버가 JWT를 검증하고 claims에서 사용자 정보(`sub`) 추출
 4. CalDAV 서버 요청 시 해당 토큰을 전달
 
 ### JWT Claims
 
 서버는 JWT에서 다음 claim을 사용합니다:
-- `email`: CalDAV 사용자 식별자 (필수)
+- `sub`: CalDAV 사용자 식별자 (필수)
 
 ## 라이선스
 

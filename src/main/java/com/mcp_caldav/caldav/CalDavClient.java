@@ -27,10 +27,10 @@ public class CalDavClient {
         return "Bearer " + token;
     }
 
-    public String getUsername() {
-        String email = JwtContextHolder.getEmail();
-        log.info("getUsername - from ThreadLocal: '{}'", email);
-        return email != null ? email : "";
+    public String getUserId() {
+        String userId = JwtContextHolder.getUserId();
+        log.info("getUserId - from ThreadLocal: '{}'", userId);
+        return userId != null ? userId : "";
     }
 
     public String options(String path) {

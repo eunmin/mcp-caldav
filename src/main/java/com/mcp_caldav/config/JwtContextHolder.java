@@ -16,9 +16,9 @@ public class JwtContextHolder {
         contextHolder.remove();
     }
 
-    public static String getEmail() {
+    public static String getUserId() {
         JwtContext ctx = contextHolder.get();
-        return ctx != null ? ctx.email() : "";
+        return ctx != null ? ctx.userId() : "";
     }
 
     public static String getToken() {
@@ -26,5 +26,5 @@ public class JwtContextHolder {
         return ctx != null ? ctx.token() : "";
     }
 
-    public record JwtContext(String email, String token) {}
+    public record JwtContext(String userId, String token) {}
 }

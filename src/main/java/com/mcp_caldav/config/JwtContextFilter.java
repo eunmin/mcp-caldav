@@ -32,25 +32,13 @@ public class JwtContextFilter extends OncePerRequestFilter {
 
             if (authentication instanceof JwtAuthenticationToken jwtAuth) {
                 Jwt jwt = jwtAuth.getToken();
-                String email = jwt.getClaimAsString("email");
-                String preferredUsername = jwt.getClaimAsString("preferred_username");
-                String subject = jwt.getSubject();
+                String username = jwt.getClaimAsString("preferred_username");
                 String tokenValue = jwt.getTokenValue();
 
-                log.debug("JWT Claims - email: {}, preferred_username: {}, subject: {}",
-                    email, preferredUsername, subject);
-
-                if (email == null || email.isEmpty()) {
-                    email = preferredUsername;
-                }
-                if (email == null || email.isEmpty()) {
-                    email = subject;
-                }
-
-                log.debug("Final email/username for CalDAV: {}", email);
+                log.debug("JWT Claims - preferred_username: {}", username);
 
                 JwtContextHolder.JwtContext jwtContext = new JwtContextHolder.JwtContext(
-                    email != null ? email : "",
+                    username != null ? username : "",
                     tokenValue != null ? tokenValue : ""
                 );
                 JwtContextHolder.setContext(jwtContext);

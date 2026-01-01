@@ -25,3 +25,13 @@ spring:
 oauth2:
   issuer-uri: ${OAUTH2_ISSUER_URI:http://localhost:8082/realms/fastcal}
   resource-uri: ${OAUTH2_RESOURCE_URI:http://localhost:8081/mcp}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+  endpoint:
+    health:
+      probes:
+        enabled: true

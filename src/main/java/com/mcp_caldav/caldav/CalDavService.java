@@ -21,7 +21,7 @@ public class CalDavService {
     }
 
     private String getUserPath() {
-        return CALENDARS_PREFIX + client.getUsername() + "/";
+        return CALENDARS_PREFIX + client.getUserId() + "/";
     }
 
     public List<CalendarInfo> listCalendars() {

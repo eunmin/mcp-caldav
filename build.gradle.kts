@@ -22,6 +22,7 @@ extra["springAiVersion"] = "1.1.0-M1"
 
 dependencies {
     implementation("org.springframework.boot:spring-boot-starter-web")
+    implementation("org.springframework.boot:spring-boot-starter-actuator")
     implementation("org.springframework.ai:spring-ai-starter-mcp-server-webmvc")
 
     implementation("org.mnode.ical4j:ical4j:4.0.8")
